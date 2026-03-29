@@ -12,24 +12,21 @@ Daily end-of-day digest of the top 5 most compelling AI-in-education articles, t
 
 Each day at 6:00 PM Pacific Time, run the following workflow:
 
-### Step 1: Web Research
-Search for today's AI-in-education content across these source categories:
+### Step 1: Web Research — Top 5 AI-in-Education Stories
+Search for AI-in-education content published in the **last 24 hours** across these source categories:
 
 1. **K-12 AI news** — EdWeek, eSchool News, Chalkbeat, THE Journal, GovTech Education
 2. **EdTech Insiders** — Substack, podcast episodes, market maps
-3. **Big Tech press releases** — OpenAI, Google/DeepMind, Anthropic announcements related to education
-4. **Thought leaders** — LinkedIn posts and blogs from figures like Sal Khan, Alex Sarlin, Ben Kornell, Ethan Mollick, and other EdTech voices
-5. **Research & policy** — Stanford SCALE/HAI, NSF, UNESCO, state legislation trackers, peer-reviewed studies on AI in K-12 and higher ed
+3. **Thought leaders** — LinkedIn posts and blogs from whoever is currently blowing up in the space (Sal Khan, Alex Sarlin, Ben Kornell, Ethan Mollick, and other EdTech voices)
+4. **Research & policy** — Stanford SCALE/HAI, NSF, UNESCO, state legislation trackers, peer-reviewed studies on AI in K-12 and higher ed
 
-Use these search queries (adjust date to current day):
-- `AI in K-12 education news [current month] [current year]`
-- `EdTech Insiders AI education [current month] [current year]`
-- `OpenAI Google Anthropic education announcements [current year]`
-- `AI education thought leadership LinkedIn blog [current year]`
-- `AI education research studies K-12 [current year]`
-- `AI education news this week [date range]`
+Use WebSearch with these queries (adjust date to current day):
+- `AI in K-12 education news today`
+- `EdTech Insiders AI education`
+- `AI education thought leadership blog`
+- `AI education research studies K-12`
+- `AI education news this week`
 
-### Step 2: Curate Top 5
 Select the 5 most compelling items, prioritizing:
 - Breaking news or major product announcements
 - Substantive thought leadership (not fluff)
@@ -37,36 +34,65 @@ Select the 5 most compelling items, prioritizing:
 - Content relevant to EdTech/AI-in-education recruiting
 - Policy shifts that will create new roles or reshape the market
 
-For each item, capture:
-- **Title** (as a clickable link to the source)
-- **Source & author** (if available)
-- **Date**
-- **"Why it matters"** — 1-2 sentences framed for a recruiter
+### Step 2: Frontier Lab Education Watch
+Search specifically for education-related announcements from the **major frontier labs**. These do NOT count against the top 5 stories above.
 
-### Step 3: Big Tech Education Watch
-Summarize any notable education-related announcements from:
-- **Anthropic** (Claude, partnerships, research)
-- **Google** (Gemini, Classroom, NotebookLM, Khan Academy integrations)
+Search for recent education announcements from:
+- **Anthropic** (Claude for education, partnerships, research)
+- **Google / DeepMind** (Gemini, Classroom, NotebookLM, Khan Academy integrations)
 - **OpenAI** (ChatGPT education features, partnerships, policy)
+- **Meta** (Llama for education, open-source education tools)
+- **Microsoft** (Copilot in education, Teams education features)
+- **Amazon** (AWS education, Bedrock for education)
 
-If no major announcements, state: "No major announcements today."
+Use WebSearch queries like:
+- `Anthropic education announcement`
+- `OpenAI education announcement`
+- `Google education AI announcement`
+- `Meta Llama education`
+- `Microsoft Copilot education`
+- `Amazon AWS education AI`
+
+If no major announcements from a lab, omit it (don't include a "nothing to report" line for each).
+
+### Step 3: Major AI News (General)
+Search for **major general AI news** from the last 24 hours. This is a separate section and does NOT count against the top 5 education stories. Only include genuinely significant news:
+- Massive funding rounds (e.g., $100M+)
+- Something truly disrupting the space
+- Major announcements (like when OpenAI shut down Sora, Anthropic went to court, etc.)
+- Significant leadership changes at major AI companies
+- Major regulatory developments
+
+Use WebSearch queries like:
+- `major AI news today`
+- `AI funding round announcement today`
+- `AI industry breaking news`
+
+**Only include this section if there is genuinely major news. If it's a slow news day, omit the section entirely.**
 
 ### Step 4: Format & Send Email
-- **Subject:** `🎓 EdTech AI Daily Digest — [today's date]`
-- **Format:** HTML email
+Format as an **HTML newsletter email** with clean, professional design.
+
+- **Subject:** `EdTech AI Digest — [today's date formatted as Month Day, Year]`
+- **Style:** Executive summary — brief bullets with **hyperlinks embedded in text** (no raw URLs)
 - **Structure:**
-  1. Header with date and "5-min read for recruiting intel"
-  2. Intro line: "Here are today's top 5 AI-in-education stories to keep you sharp for recruiting."
-  3. Numbered cards (1-5) with clickable headline, source/date, and "Why it matters"
-  4. "📢 Big Tech Education Watch" section with Anthropic, Google, OpenAI updates
-  5. "📊 Recruiting Stat of the Day" bonus callout (if applicable)
-  6. Footer: "Curated by Claude Code · EdTech AI Research Digest"
-- **Send to:** mattiestokes1896@gmail.com via `gmail_create_draft` tool
+  1. Header with date
+  2. **"Top 5 AI in Education Stories"** — Numbered list. Each story has:
+     - Headline as a clickable hyperlink to the source
+     - 1-2 sentence summary
+     - Source attribution
+  3. **"Frontier Lab Education Updates"** — Only labs with actual news. Each entry has:
+     - Lab name bolded
+     - 1-2 sentence summary with embedded link
+  4. **"Major AI News"** — Only if there is genuinely major news. Brief bullets with embedded links.
+  5. Footer: "Curated by Claude Code · EdTech AI Research Digest"
+
+**Send to:** mattiestokes1896@gmail.com via the `gmail_create_draft` tool, then send it.
 
 ### Step 5: Log to Repo
 After sending, commit a markdown version of the digest to `digests/YYYY-MM-DD.md` in this repository.
 
 ## Schedule
 - **Frequency:** Daily
-- **Time:** 6:00 PM Pacific Time
-- **Cron:** `0 18 * * *` (America/Los_Angeles)
+- **Time:** 6:00 PM Pacific Time (America/Los_Angeles)
+- **Cron:** `0 18 * * *` (in America/Los_Angeles timezone)
